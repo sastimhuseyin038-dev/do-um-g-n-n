@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sümeyye'ye Özel ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+<style>
+body{
+    background:#ffebee;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    overflow:hidden;
+}
+
+.flower{
+    position:absolute;
+    font-size:20px;
+    pointer-events:none;
+    z-index:0;
+    opacity:0.6;
+    animation:drift 8s linear infinite;
+}
+
+@keyframes drift{
+    0%{transform:translateY(110vh) rotate(0deg);opacity:0;}
+    10%{opacity:0.6;}
+    90%{opacity:0.6;}
+    100%{transform:translateY(-10vh) rotate(360deg);opacity:0;}
+}
+
+.container{
+    position:relative;
+    cursor:pointer;
+    width:320px;
+    height:200px;
+    /* Zarfı sayfanın biraz daha altına konumlandırdık */
+    margin-top: 150px; 
+}
+
+.envelope{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:#ff8b94;
+    border-bottom-left-radius:10px;
+    border-bottom-right-radius:10px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    z-index:3;
+}
+
+.lid{
+    position:absolute;
+    top:0;
+    left:0;
+    width:0;
+    height:0;
+    border-left:160px solid transparent;
+    border-right:160px solid transparent;
+    border-top:100px solid #ff6f91;
+    transform-origin:top;
+    transition:0.6s;
+    z-index:4;
+}
+
+.letter{
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+    width:290px;
+    height:420px;
+    background:white;
+    padding:25px;
+    box-sizing:border-box;
+    border-radius:8px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    text-align:left;
+    font-family:'Dancing Script',cursive;
+    font-size:17px;
+    line-height:1.6;
+    color:#444;
+    /* Başlangıçta zarfın içinde gizli */
+    bottom: 20px; 
+    transition:0.8s;
+    overflow-y:auto;
+    z-index:2;
+}
+
+.container.open .lid{
+    transform:rotateX(180deg);
+    z-index:1;
+}
+
+.container.open .letter{
+    /* Mektubu ekranın ortasına gelecek kadar yükselttik (üstten kesilmeyecek) */
+    bottom: 100px; 
+    z-index: 5;
+    transform: translateX(-50%) scale(1.05);
+}
+
+.hint{
+    position:absolute;
+    bottom:-50px;
+    width:100%;
+    text-align:center;
+    color:#d63031;
+    font-weight:bold;
+    font-size:0.9rem;
+}
+</style>
+</head>
+<body>
+
+<div id="flower-container"></div>
+
+<div class="container" onclick="this.classList.toggle('open')">
+    <div class="lid"></div>
+    <div class="envelope">
+        <div style="position:absolute; top:60%; left:50%; transform:translate(-50%,-50%); color:white; font-size:1.4rem; font-family:'Dancing Script'">
+            Sümeyye'ye 💌
+        </div>
+    </div>
+    <div class="letter">
+        <h3 style="text-align: center; color: #d63031; margin-top: 0;">Selamlar Kar Tanem,</h3>
+        Yeni bir yaşına girdin, tebrik ederim seni. Tabii sen muhtemelen <i>"Neresi güzel büyümenin?"</i> diyorsun; sorumluluklarımız artıyor ve sen bu durumu pek sevmiyorsun, anlıyorum seni... <br><br>
+        Senin neler yaşadığını tam bilemem... Bana yazdığın <b>"Şu an küçükken hayal ettiğim yerlerde değilim"</b> sözünü iyi hatırlıyorum. Bazen hayaller olmuyor işte. Ancak şu anki bulunduğumuz nokta da güzel. Seninle tanıştığım için şükrediyorum. <br><br>
+        Bu yazdıklarımı aslında elimle yazmak isterdim ancak yazım okunamayacak kadar "güzel" (!) olduğundan korktum... Bu mektubu seni motive etsin diye yazıyorum. Sen çok iyi bir insansın ve bence çok güzel yetişmişsin. Güçlü bir kızsın, bu özelliğini seviyorum. <br><br>
+        Lakin insanız; bazen mutsuz, yorgun, tükenmiş hissedebilirsin. Bunlar normal şeyler. Senin bu ruh hallerinden kısa sürede çıkacağına inanıyorum. Dünya işliyor, yerimizde duramayız. <b>Umut iyi bir şeydir ve iyi şeyler asla ölmez.</b> <br><br>
+        Kendini kötü hissettiğin zaman bu mektubu oku, iyi geleceğine inanıyorum. Hediye ettiğim kitap değerlidir, sana çok şey katacaktır. <br><br>
+        <b>Yeni yaşın bir avantajı yok, yanındaki insanlar güzelleştirir bence.</b> Mutlu bir hayatın olsun, arkana dönüp baktığında pişman olma. Kendine dikkat et, seviliyorsun.<br><br>
+        <span style="float:right;"><b>H.Ş.</b></span>
+    </div>
+    <div class="hint">Açmak için zarfa tıkla ✨</div>
+</div>
+
+<script>
+const containerElement = document.getElementById('flower-container');
+const items = ['🌸','🌷','✨','🌺'];
+for(let i=0; i<15; i++){
+    const div = document.createElement('div');
+    div.className = 'flower';
+    div.innerText = items[Math.floor(Math.random()*items.length)];
+    div.style.left = Math.random()*100+'vw';
+    div.style.animationDelay = Math.random()*8+'s';
+    containerElement.appendChild(div);
+}
+</script>
+
+</body>
+</html>
